@@ -61,6 +61,42 @@ import App from './App.vue';
 </script>
 ```
 
+**WalletProvider Props:**
+
+- `autoConnect` (optional, default: `false`): Automatically reconnect to the last connected wallet when the app loads. The wallet name is stored in localStorage and will be automatically reconnected on subsequent visits.
+
+- `localStorageKey` (optional, default: `'walletName'`): The key used to store the last connected wallet name in localStorage. Useful if you want to use a custom key or have multiple instances.
+
+**Example - With auto-connect enabled:**
+
+```vue
+<template>
+  <WalletProvider :auto-connect="true">
+    <App />
+  </WalletProvider>
+</template>
+
+<script setup lang="ts">
+import { WalletProvider } from '@nosana/wallet-standard-vue';
+import App from './App.vue';
+</script>
+```
+
+**Example - With custom localStorage key:**
+
+```vue
+<template>
+  <WalletProvider auto-connect localStorage-key="myAppWallet">
+    <App />
+  </WalletProvider>
+</template>
+
+<script setup lang="ts">
+import { WalletProvider } from '@nosana/wallet-standard-vue';
+import App from './App.vue';
+</script>
+```
+
 ### 2. Use the composables in your components
 
 #### useWallets

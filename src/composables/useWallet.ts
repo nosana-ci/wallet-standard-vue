@@ -29,6 +29,9 @@ export interface WalletContext {
   setConnectingWallet: (w: UiWallet | null) => void;
   connectionPromise: Ref<Promise<void> | null>;
   disconnectionPromise: Ref<Promise<void> | null>;
+  autoConnect: boolean;
+  localStorageKey: string;
+  connect: (uiWallet: UiWallet) => Promise<void>;
 }
 
 export function provideWalletContext(): WalletContext {
@@ -42,70 +45,154 @@ export function provideWalletContext(): WalletContext {
   const disconnectionPromise = ref<Promise<void> | null>(null);
   let eventsOff: (() => void) | null = null;
 
+  // Define setter functions first
+  const setWallet = (w: UiWallet | null) => {
+    wallet.value = w;
+    // Clean up previous event listener
+    if (eventsOff) {
+      eventsOff();
+      eventsOff = null;
+    }
+    // Set up new event listener if wallet is connected
+    if (w) {
+      try {
+        const eventsFeature = getWalletFeature(
+          w,
+          StandardEvents
+        ) as StandardEventsFeature[typeof StandardEvents];
+        const standardWallet = getWalletForHandle_DO_NOT_USE_OR_YOU_WILL_BE_FIRED(w);
+        eventsOff = eventsFeature.on('change', (properties) => {
+          if (properties.accounts !== undefined) {
+            // Accounts changed - update our state
+            if (properties.accounts.length === 0) {
+              // Accounts became empty - clear accounts but keep wallet reference and listener
+              // This allows the wallet to reconnect when accounts become available again
+              // (e.g., when switching accounts in the wallet extension)
+              account.value = null;
+              accounts.value = [];
+            } else {
+              // Accounts updated - refresh the accounts list
+              const uiAccounts = properties.accounts.map((acc: WalletAccount) =>
+                getOrCreateUiWalletAccountForStandardWalletAccount_DO_NOT_USE_OR_YOU_WILL_BE_FIRED(
+                  standardWallet,
+                  acc
+                )
+              );
+              accounts.value = uiAccounts;
+              // Update selected account if it's still in the accounts list, otherwise select first account
+              const currentAccount = account.value;
+              const accountStillExists =
+                currentAccount && uiAccounts.some((a) => a.address === currentAccount.address);
+              account.value = accountStillExists ? currentAccount : uiAccounts[0];
+            }
+          }
+        });
+      } catch {
+        // Wallet doesn't support standard:events feature, skip event listener setup
+      }
+    }
+  };
+
+  const setAccount = (a: UiWalletAccount | null) => {
+    account.value = a;
+  };
+
+  const setAccounts = (a: ReadonlyArray<UiWalletAccount>) => {
+    accounts.value = a;
+  };
+
+  const setConnecting = (c: boolean) => {
+    connecting.value = c;
+  };
+
+  const setConnectingWallet = (w: UiWallet | null) => {
+    connectingWallet.value = w;
+  };
+
+  // Create connect function that can be used directly from context
+  const connectWallet = async (uiWallet: UiWallet): Promise<void> => {
+    // If already connecting, return the existing promise
+    if (connectionPromise.value) {
+      return connectionPromise.value;
+    }
+
+    // Wait for any ongoing disconnection to complete before connecting
+    if (disconnectionPromise.value) {
+      await disconnectionPromise.value;
+    }
+
+    // Create new connection promise
+    const promise = (async () => {
+      try {
+        setConnecting(true);
+        setConnectingWallet(uiWallet);
+
+        // Get the underlying standard wallet from the UI wallet
+        const standardWallet = getWalletForHandle_DO_NOT_USE_OR_YOU_WILL_BE_FIRED(uiWallet);
+
+        // Check if we're already connected to this wallet
+        const isAlreadyConnected = wallet.value?.name === uiWallet.name && account.value !== null;
+
+        if (isAlreadyConnected && standardWallet.accounts?.length > 0) {
+          // Already connected to this wallet - just refresh accounts if needed
+          const uiAccounts = standardWallet.accounts.map((account: WalletAccount) =>
+            getOrCreateUiWalletAccountForStandardWalletAccount_DO_NOT_USE_OR_YOU_WILL_BE_FIRED(
+              standardWallet,
+              account
+            )
+          );
+          // setWallet will set up the event listener (or update it if same wallet)
+          setWallet(uiWallet);
+          setAccount(uiAccounts[0]);
+          setAccounts(uiAccounts);
+        } else {
+          // Not connected or reconnecting - always call connect to establish connection
+          const connectFeature = getWalletFeature(
+            uiWallet,
+            StandardConnect
+          ) as StandardConnectFeature[typeof StandardConnect];
+
+          const result = await connectFeature.connect();
+          if (!result?.accounts?.length) {
+            throw new Error('No accounts returned');
+          }
+
+          const uiAccounts = result.accounts.map((account: WalletAccount) =>
+            getOrCreateUiWalletAccountForStandardWalletAccount_DO_NOT_USE_OR_YOU_WILL_BE_FIRED(
+              standardWallet,
+              account
+            )
+          );
+          // setWallet will set up the event listener (or update it if same wallet)
+          setWallet(uiWallet);
+          setAccount(uiAccounts[0]);
+          setAccounts(uiAccounts);
+        }
+      } finally {
+        setConnecting(false);
+        setConnectingWallet(null);
+        connectionPromise.value = null;
+      }
+    })();
+
+    connectionPromise.value = promise;
+    return promise;
+  };
+
   const context: WalletContext = {
     wallet: wallet,
     account: account,
     accounts: accounts,
     connecting: connecting,
     connectingWallet: connectingWallet,
-    setWallet: (w) => {
-      wallet.value = w;
-      // Clean up previous event listener
-      if (eventsOff) {
-        eventsOff();
-        eventsOff = null;
-      }
-      // Set up new event listener if wallet is connected
-      if (w) {
-        try {
-          const eventsFeature = getWalletFeature(
-            w,
-            StandardEvents
-          ) as StandardEventsFeature[typeof StandardEvents];
-          const standardWallet = getWalletForHandle_DO_NOT_USE_OR_YOU_WILL_BE_FIRED(w);
-          eventsOff = eventsFeature.on('change', (properties) => {
-            if (properties.accounts !== undefined) {
-              // Accounts changed - update our state
-              if (properties.accounts.length === 0) {
-                // Accounts became empty - clear accounts but keep wallet reference and listener
-                // This allows the wallet to reconnect when accounts become available again
-                // (e.g., when switching accounts in the wallet extension)
-                account.value = null;
-                accounts.value = [];
-              } else {
-                // Accounts updated - refresh the accounts list
-                const uiAccounts = properties.accounts.map((acc: WalletAccount) =>
-                  getOrCreateUiWalletAccountForStandardWalletAccount_DO_NOT_USE_OR_YOU_WILL_BE_FIRED(
-                    standardWallet,
-                    acc
-                  )
-                );
-                accounts.value = uiAccounts;
-                // Update selected account if it's still in the accounts list, otherwise select first account
-                const currentAccount = account.value;
-                const accountStillExists =
-                  currentAccount && uiAccounts.some((a) => a.address === currentAccount.address);
-                account.value = accountStillExists ? currentAccount : uiAccounts[0];
-              }
-            }
-          });
-        } catch {
-          // Wallet doesn't support standard:events feature, skip event listener setup
-        }
-      }
-    },
-    setAccount: (a) => {
-      account.value = a;
-    },
-    setAccounts: (a) => {
-      accounts.value = a;
-    },
-    setConnecting: (c) => {
-      connecting.value = c;
-    },
-    setConnectingWallet: (w) => {
-      connectingWallet.value = w;
-    },
+    autoConnect: false,
+    localStorageKey: 'walletName',
+    connect: connectWallet,
+    setWallet: setWallet,
+    setAccount: setAccount,
+    setAccounts: setAccounts,
+    setConnecting: setConnecting,
+    setConnectingWallet: setConnectingWallet,
     connectionPromise,
     disconnectionPromise,
   };
@@ -129,76 +216,7 @@ export function useWallet(): UseWalletReturn {
   }
 
   const connect = async (uiWallet: UiWallet): Promise<void> => {
-    // If already connecting, return the existing promise (matches React implementation)
-    if (context.connectionPromise.value) {
-      return context.connectionPromise.value;
-    }
-
-    // Wait for any ongoing disconnection to complete before connecting
-    if (context.disconnectionPromise.value) {
-      await context.disconnectionPromise.value;
-    }
-
-    // Create new connection promise
-    const promise = (async () => {
-      try {
-        context.setConnecting(true);
-        context.setConnectingWallet(uiWallet);
-
-        // Get the underlying standard wallet from the UI wallet
-        // The UIWallet already has a reference to the standard wallet via the handle registry
-        const standardWallet = getWalletForHandle_DO_NOT_USE_OR_YOU_WILL_BE_FIRED(uiWallet);
-
-        // Check if we're already connected to this wallet
-        const isAlreadyConnected =
-          context.wallet.value?.name === uiWallet.name && context.account.value !== null;
-
-        if (isAlreadyConnected && standardWallet.accounts?.length > 0) {
-          // Already connected to this wallet - just refresh accounts if needed
-          const uiAccounts = standardWallet.accounts.map((account: WalletAccount) =>
-            getOrCreateUiWalletAccountForStandardWalletAccount_DO_NOT_USE_OR_YOU_WILL_BE_FIRED(
-              standardWallet,
-              account
-            )
-          );
-          // setWallet will set up the event listener (or update it if same wallet)
-          context.setWallet(uiWallet);
-          context.setAccount(uiAccounts[0]);
-          context.setAccounts(uiAccounts);
-        } else {
-          // Not connected or reconnecting - always call connect to establish connection
-          // This ensures proper connection establishment, even if wallet has existing accounts
-          // (e.g., after disconnect, wallet might still have accounts but we need to re-establish connection)
-          const connectFeature = getWalletFeature(
-            uiWallet,
-            StandardConnect
-          ) as StandardConnectFeature[typeof StandardConnect];
-
-          const result = await connectFeature.connect();
-          if (!result?.accounts?.length) {
-            throw new Error('No accounts returned');
-          }
-
-          const uiAccounts = result.accounts.map((account: WalletAccount) =>
-            getOrCreateUiWalletAccountForStandardWalletAccount_DO_NOT_USE_OR_YOU_WILL_BE_FIRED(
-              standardWallet,
-              account
-            )
-          );
-          // setWallet will set up the event listener (or update it if same wallet)
-          context.setWallet(uiWallet);
-          context.setAccount(uiAccounts[0]);
-          context.setAccounts(uiAccounts);
-        }
-      } finally {
-        context.setConnecting(false);
-        context.setConnectingWallet(null);
-        context.connectionPromise.value = null;
-      }
-    })();
-
-    context.connectionPromise.value = promise;
-    return promise;
+    return context.connect(uiWallet);
   };
 
   const disconnect = async (): Promise<void> => {

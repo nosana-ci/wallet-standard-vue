@@ -1,5 +1,5 @@
 {
-  "name": "@laurensv/wallet-standard-vue",
+  "name": "@nosana/wallet-standard-vue",
   "version": "1.0.0",
   "description": "Vue composables and components for wallet-standard",
   "type": "module",

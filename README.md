@@ -1,14 +1,14 @@
-# @laurensv/wallet-standard-vue
+# @nosana/wallet-standard-vue
 
 Vue composables for [wallet-standard](https://github.com/wallet-standard/wallet-standard), providing a generic way to integrate wallet functionality into Vue 3 applications.
 
 This is a generic package that works with any wallet-standard compatible wallets. 
-For Solana-specific functionality, see [`@laurensv/solana-vue`](https://www.npmjs.com/package/@laurensv/solana-vue).
+For Solana-specific functionality, see [`@nosana/solana-vue`](https://www.npmjs.com/package/@nosana/solana-vue).
 
 ## Installation
 
 ```bash
-npm install @laurensv/wallet-standard-vue
+npm install @nosana/wallet-standard-vue
 ```
 
 **Dependencies:** `@wallet-standard/ui` and `@wallet-standard/ui-registry` are included and provide UI-friendly wallet representations (`UiWallet` and `UiWalletAccount`). The composables return these UI types instead of raw `Wallet` objects for better developer experience.
@@ -25,7 +25,7 @@ npm install @laurensv/wallet-standard-vue
 </template>
 
 <script setup lang="ts">
-import { WalletProvider } from '@laurensv/wallet-standard-vue';
+import { WalletProvider } from '@nosana/wallet-standard-vue';
 import App from './App.vue';
 </script>
 ```
@@ -47,7 +47,7 @@ Get all available wallets:
 </template>
 
 <script setup lang="ts">
-import { useWallets, useWallet } from '@laurensv/wallet-standard-vue';
+import { useWallets, useWallet } from '@nosana/wallet-standard-vue';
 
 const { wallets } = useWallets();
 const { connect } = useWallet();
@@ -84,7 +84,7 @@ Manage wallet connection state:
 </template>
 
 <script setup lang="ts">
-import { useWallets, useWallet } from '@laurensv/wallet-standard-vue';
+import { useWallets, useWallet } from '@nosana/wallet-standard-vue';
 
 const { wallets } = useWallets();
 const { wallet, account, accounts, connected, connecting, connect, disconnect } = useWallet();
@@ -145,7 +145,7 @@ A ready-to-use button component that displays the wallet connection state and op
 </template>
 
 <script setup lang="ts">
-import { WalletProvider, WalletButton } from '@laurensv/wallet-standard-vue';
+import { WalletProvider, WalletButton } from '@nosana/wallet-standard-vue';
 </script>
 ```
 
@@ -171,7 +171,7 @@ A modal component that displays available wallets and allows users to connect to
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { WalletProvider, WalletModal } from '@laurensv/wallet-standard-vue';
+import { WalletProvider, WalletModal } from '@nosana/wallet-standard-vue';
 
 const showModal = ref(false);
 </script>

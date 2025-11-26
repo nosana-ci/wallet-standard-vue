@@ -19,8 +19,10 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc && npm run copy:css",
+    "build": "tsc && npm run copy:assets",
+    "copy:assets": "npm run copy:css && npm run copy:vue",
     "copy:css": "mkdir -p dist/styles && cp src/styles/*.css dist/styles/",
+    "copy:vue": "mkdir -p dist/components && cp src/components/*.vue dist/components/",
     "dev": "tsc --watch",
     "test": "vitest run",
     "test:watch": "vitest",

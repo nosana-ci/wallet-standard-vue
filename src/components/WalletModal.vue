@@ -48,9 +48,6 @@
                   </div>
                   <div class="wallet-item-info">
                     <div class="wallet-item-name">{{ wallet.name }}</div>
-                    <div v-if="wallet.version" class="wallet-item-version">
-                      v{{ wallet.version }}
-                    </div>
                   </div>
                   <div
                     v-if="connecting && connectingWallet?.name === wallet.name"

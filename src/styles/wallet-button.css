@@ -1,5 +1,6 @@
 .wallet-button-container {
   display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .wallet-button {

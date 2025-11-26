@@ -13,6 +13,37 @@ npm install @nosana/wallet-standard-vue
 
 **Dependencies:** `@wallet-standard/ui` and `@wallet-standard/ui-registry` are included and provide UI-friendly wallet representations (`UiWallet` and `UiWalletAccount`). The composables return these UI types instead of raw `Wallet` objects for better developer experience.
 
+## Styling
+
+The UI components (`WalletButton` and `WalletModal`) come with default styles that you can optionally import. If you prefer to style them yourself, you can skip importing the CSS.
+
+### Import all styles
+
+```javascript
+import '@nosana/wallet-standard-vue/styles';
+```
+
+### Import individual component styles
+
+```javascript
+// Import only WalletButton styles
+import '@nosana/wallet-standard-vue/styles/wallet-button';
+
+// Import only WalletModal styles
+import '@nosana/wallet-standard-vue/styles/wallet-modal';
+```
+
+### In your main entry file
+
+```javascript
+// main.js or main.ts
+import { createApp } from 'vue';
+import App from './App.vue';
+import '@nosana/wallet-standard-vue/styles'; // Add this line
+
+createApp(App).mount('#app');
+```
+
 ## Usage
 
 ### 1. Wrap your app with WalletProvider
@@ -146,6 +177,8 @@ A ready-to-use button component that displays the wallet connection state and op
 
 <script setup lang="ts">
 import { WalletProvider, WalletButton } from '@nosana/wallet-standard-vue';
+// Don't forget to import the styles if you want the default styling
+import '@nosana/wallet-standard-vue/styles';
 </script>
 ```
 
@@ -172,6 +205,8 @@ A modal component that displays available wallets and allows users to connect to
 <script setup lang="ts">
 import { ref } from 'vue';
 import { WalletProvider, WalletModal } from '@nosana/wallet-standard-vue';
+// Don't forget to import the styles if you want the default styling
+import '@nosana/wallet-standard-vue/styles';
 
 const showModal = ref(false);
 </script>

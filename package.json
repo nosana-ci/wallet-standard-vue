@@ -10,13 +10,17 @@
     ".": {
       "import": "./dist/index.js",
       "types": "./dist/index.d.ts"
-    }
+    },
+    "./styles": "./dist/styles/index.css",
+    "./styles/wallet-button": "./dist/styles/wallet-button.css",
+    "./styles/wallet-modal": "./dist/styles/wallet-modal.css"
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && npm run copy:css",
+    "copy:css": "mkdir -p dist/styles && cp src/styles/*.css dist/styles/",
     "dev": "tsc --watch",
     "test": "vitest run",
     "test:watch": "vitest",

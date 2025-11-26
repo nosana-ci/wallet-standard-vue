@@ -1,0 +1,122 @@
+.wallet-button-container {
+  display: inline-block;
+}
+
+.wallet-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.wallet-button-connect {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.wallet-button-connect:hover:not(:disabled) {
+  background-color: #2563eb;
+}
+
+.wallet-button-connect:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.wallet-button-connected {
+  display: inline-block;
+}
+
+.wallet-button-disconnect {
+  background-color: white;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+  padding: 0.5rem 1rem;
+}
+
+.wallet-button-disconnect:hover:not(:disabled) {
+  background-color: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.wallet-button-disconnect:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.wallet-button-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.wallet-button-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.25rem;
+  object-fit: contain;
+}
+
+.wallet-button-icon-placeholder {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.25rem;
+  background-color: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.wallet-button-text {
+  font-weight: 500;
+}
+
+.wallet-button-address {
+  font-size: 0.875rem;
+  color: #6b7280;
+  font-family: monospace;
+}
+
+.wallet-button-disconnect-icon {
+  font-size: 1.25rem;
+  color: #6b7280;
+  line-height: 1;
+  margin-left: 0.5rem;
+}
+
+.wallet-button-spinner {
+  display: flex;
+  align-items: center;
+}
+
+.wallet-button-spinner .spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: wallet-button-spin 0.6s linear infinite;
+}
+
+.wallet-button-disconnect .wallet-button-spinner .spinner {
+  border-color: #e5e7eb;
+  border-top-color: #3b82f6;
+}
+
+@keyframes wallet-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+

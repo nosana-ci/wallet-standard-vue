@@ -1,0 +1,4 @@
+/* Import all component styles */
+@import './wallet-button.css';
+@import './wallet-modal.css';
+

@@ -15,7 +15,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': './src',
-      '@laurensv/wallet-standard-vue': path.resolve(__dirname, './src'),
+      '@nosana/wallet-standard-vue': path.resolve(__dirname, './src'),
     },
   },
 });

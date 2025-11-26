@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { defineComponent, nextTick } from 'vue';
-import { useWallets } from '@laurensv/wallet-standard-vue';
+import { useWallets } from '@nosana/wallet-standard-vue';
 import { getWallets } from '@wallet-standard/app';
 import { createMockWallet, createWalletsMock } from './helpers';
 

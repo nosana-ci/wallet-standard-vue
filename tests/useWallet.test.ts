@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { defineComponent, nextTick, ref } from 'vue';
-import { useWallet, WalletProvider } from '@laurensv/wallet-standard-vue';
+import { useWallet, WalletProvider } from '@nosana/wallet-standard-vue';
 import { StandardConnect } from '@wallet-standard/features';
 import type { StandardConnectFeature } from '@wallet-standard/features';
 import {
@@ -267,7 +267,18 @@ describe('useWallet', () => {
 
   it('should disconnect wallet and clear state', async () => {
     const account = createMockWalletAccount();
-    const mockWallet = createMockWallet({ accounts: [account] });
+    const connectMock = vi.fn().mockResolvedValue({
+      accounts: [account],
+    });
+    const mockWallet = createMockWallet({
+      accounts: [account],
+      features: {
+        [StandardConnect]: {
+          version: '1.0.0',
+          connect: connectMock,
+        } as StandardConnectFeature[typeof StandardConnect],
+      },
+    });
     const mockUiWallet = createMockUiWallet(mockWallet, [account]);
     uiWalletToWalletMap.set(mockUiWallet, mockWallet);
 
@@ -315,7 +326,18 @@ describe('useWallet', () => {
 
   it('should not connect if already connecting', async () => {
     const account = createMockWalletAccount();
-    const mockWallet = createMockWallet({ accounts: [account] });
+    const connectMock = vi.fn().mockResolvedValue({
+      accounts: [account],
+    });
+    const mockWallet = createMockWallet({
+      accounts: [account],
+      features: {
+        [StandardConnect]: {
+          version: '1.0.0',
+          connect: connectMock,
+        } as StandardConnectFeature[typeof StandardConnect],
+      },
+    });
     const mockUiWallet = createMockUiWallet(mockWallet, [account]);
     uiWalletToWalletMap.set(mockUiWallet, mockWallet);
 

@@ -2,7 +2,7 @@
 
 Vue composables for [wallet-standard](https://github.com/wallet-standard/wallet-standard), providing a generic way to integrate wallet functionality into Vue 3 applications.
 
-This is a generic package that works with any wallet-standard compatible wallets. 
+This is a generic package that works with any wallet-standard compatible wallets.
 For Solana-specific functionality, see [`@nosana/solana-vue`](https://www.npmjs.com/package/@nosana/solana-vue).
 
 ## Installation
@@ -57,23 +57,24 @@ These variables are shared across all components and can be overridden globally:
   /* Primary Colors */
   --wallet-primary: #3b82f6;
   --wallet-primary-hover: #2563eb;
-  
+
   /* Text Colors */
   --wallet-text-primary: #111827;
   --wallet-text-secondary: #6b7280;
-  
+
   /* Border Colors */
   --wallet-border: #e5e7eb;
   --wallet-border-hover: #d1d5db;
-  
+
   /* Background Colors */
   --wallet-bg: white;
   --wallet-bg-gray: #f3f4f6;
   --wallet-bg-hover: #f9fafb;
   --wallet-bg-accent: #eff6ff;
-  
+
   /* Typography */
-  --wallet-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --wallet-font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 ```
 
@@ -90,17 +91,17 @@ These variables are shared across all components and can be overridden globally:
   --wallet-button-disconnect-text: var(--wallet-text-primary);
   --wallet-button-disconnect-border: var(--wallet-border);
   --wallet-button-disconnect-border-hover: var(--wallet-border-hover);
-  
+
   /* Text Colors */
   --wallet-button-text-secondary: var(--wallet-text-secondary);
-  
+
   /* Icon & Placeholder */
   --wallet-button-icon-placeholder-bg: var(--wallet-bg-gray);
   --wallet-button-icon-placeholder-text: var(--wallet-text-secondary);
-  
+
   /* Spinner */
   --wallet-button-spinner-color: var(--wallet-button-connect-bg);
-  
+
   /* Typography - can override shared variable */
   --wallet-button-font-family: var(--wallet-font-family);
 }
@@ -112,41 +113,41 @@ These variables are shared across all components and can be overridden globally:
 :root {
   /* Modal Overlay */
   --wallet-modal-overlay-bg: rgba(0, 0, 0, 0.5);
-  
+
   /* Modal Container */
   --wallet-modal-bg: var(--wallet-bg);
   --wallet-modal-border-radius: 12px;
   --wallet-modal-max-width: 400px;
-  
+
   /* Modal Header */
   --wallet-modal-header-border: var(--wallet-border);
   --wallet-modal-title-color: var(--wallet-text-primary);
-  
+
   /* Modal Close Button */
   --wallet-modal-close-color: var(--wallet-text-secondary);
   --wallet-modal-close-bg-hover: var(--wallet-bg-gray);
   --wallet-modal-close-border-radius: 0.375rem;
-  
+
   /* Modal Content */
   --wallet-modal-empty-text: var(--wallet-text-secondary);
-  
+
   /* Wallet Item */
   --wallet-item-bg: var(--wallet-bg);
   --wallet-item-border: var(--wallet-border);
   --wallet-item-border-hover: var(--wallet-primary);
   --wallet-item-bg-hover: var(--wallet-bg-accent);
   --wallet-item-border-radius: 0.5rem;
-  
+
   /* Wallet Item Icon */
   --wallet-item-icon-bg: var(--wallet-bg-gray);
   --wallet-item-icon-placeholder-text: var(--wallet-text-secondary);
-  
+
   /* Wallet Item Text */
   --wallet-item-name-color: var(--wallet-text-primary);
-  
+
   /* Wallet Item Spinner */
   --wallet-item-spinner-color: var(--wallet-primary);
-  
+
   /* Typography - can override shared variable */
   --wallet-modal-font-family: var(--wallet-font-family);
 }
@@ -160,7 +161,7 @@ These variables are shared across all components and can be overridden globally:
   /* Change the primary color globally */
   --wallet-primary: #8b5cf6;
   --wallet-primary-hover: #7c3aed;
-  
+
   /* Or override specific button colors */
   --wallet-button-connect-bg: #10b981;
   --wallet-button-connect-bg-hover: #059669;
@@ -317,6 +318,7 @@ This package is written in TypeScript and includes type definitions.
 A ready-to-use button component that displays the wallet connection state and opens a modal to connect/disconnect wallets.
 
 **Features:**
+
 - Shows "Connect Wallet" when not connected
 - Displays wallet name, icon, and address when connected
 - Opens a modal to select and connect wallets
@@ -324,6 +326,7 @@ A ready-to-use button component that displays the wallet connection state and op
 - Highly customizable via props and slots
 
 **Props:**
+
 - `wallets` (optional): A list of wallets to display in the modal. If not provided, uses all available wallets.
 - `connectText` (optional): Text shown on the connect button. Default: `"Connect Wallet"`
 - `connectingText` (optional): Text shown when connecting. Use `{name}` as a placeholder. Default: `"Connecting to {name}..."`
@@ -336,6 +339,7 @@ A ready-to-use button component that displays the wallet connection state and op
 - `modalCloseButtonLabel` (optional): Close button aria-label. Default: `"Close"`
 
 **Slots:**
+
 - `connect-content`: Customize the connect button content. Receives `{ connecting, connectingWallet }` as slot props.
 - `connected-content`: Customize the connected button content. Receives `{ wallet, account, formattedAddress, disconnecting }` as slot props.
 - `modal-title`: Customize the modal title.
@@ -388,12 +392,12 @@ import '@nosana/wallet-standard-vue/styles';
         <span v-if="connecting">🔄 {{ connectingWallet?.name }}</span>
         <span v-else>🔗 Connect</span>
       </template>
-      
+
       <template #connected-content="{ wallet, formattedAddress }">
         <img :src="wallet?.icon" :alt="wallet?.name" />
         <span>{{ formattedAddress }}</span>
       </template>
-      
+
       <template #modal-title>
         <h2>Choose Your Wallet</h2>
       </template>
@@ -412,6 +416,7 @@ import '@nosana/wallet-standard-vue/styles';
 A modal component that displays available wallets and allows users to connect to them.
 
 **Features:**
+
 - Lists all available wallets with icons
 - Shows wallet name and version
 - Displays connection state and loading indicators
@@ -419,6 +424,7 @@ A modal component that displays available wallets and allows users to connect to
 - Highly customizable via props and slots
 
 **Props:**
+
 - `modelValue` (boolean): Controls the visibility of the modal
 - `wallets` (optional): A list of wallets to display. If not provided, uses all available wallets from `useWallets()`.
 - `title` (optional): Modal title text. Can also be customized using the `title` slot. Default: `"Connect Wallet"`
@@ -428,12 +434,14 @@ A modal component that displays available wallets and allows users to connect to
 - `closeButtonLabel` (optional): Close button aria-label for accessibility. Default: `"Close"`
 
 **Slots:**
+
 - `title`: Customize the modal title.
 - `empty`: Customize the empty state message.
 - `wallet-item`: Customize each wallet item in the list. Receives `{ wallet, connecting }` as slot props.
 - `close-icon`: Customize the close button icon.
 
 **Events:**
+
 - `update:modelValue`: Emitted when the modal should be closed
 
 **Example - Basic usage:**
@@ -490,14 +498,14 @@ const showModal = ref(false);
       <template #title>
         <h2>🔐 Choose Your Wallet</h2>
       </template>
-      
+
       <template #empty>
         <div class="custom-empty">
           <p>No wallets found</p>
           <a href="https://phantom.app" target="_blank">Install Phantom</a>
         </div>
       </template>
-      
+
       <template #wallet-item="{ wallet, connecting }">
         <div class="custom-wallet-item">
           <img :src="wallet.icon" :alt="wallet.name" />
@@ -521,4 +529,3 @@ const showModal = ref(false);
 ## License
 
 MIT
-

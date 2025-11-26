@@ -1,6 +1,31 @@
+:root {
+  /* Button Colors - can override shared variables */
+  --wallet-button-connect-bg: var(--wallet-primary);
+  --wallet-button-connect-bg-hover: var(--wallet-primary-hover);
+  --wallet-button-connect-text: var(--wallet-bg);
+  --wallet-button-disconnect-bg: var(--wallet-bg);
+  --wallet-button-disconnect-bg-hover: var(--wallet-bg-hover);
+  --wallet-button-disconnect-text: var(--wallet-text-primary);
+  --wallet-button-disconnect-border: var(--wallet-border);
+  --wallet-button-disconnect-border-hover: var(--wallet-border-hover);
+  
+  /* Text Colors - can override shared variables */
+  --wallet-button-text-secondary: var(--wallet-text-secondary);
+  
+  /* Icon & Placeholder - can override shared variables */
+  --wallet-button-icon-placeholder-bg: var(--wallet-bg-gray);
+  --wallet-button-icon-placeholder-text: var(--wallet-text-secondary);
+  
+  /* Spinner - uses main button color */
+  --wallet-button-spinner-color: var(--wallet-button-connect-bg);
+  
+  /* Typography - can override shared variable */
+  --wallet-button-font-family: var(--wallet-font-family);
+}
+
 .wallet-button-container {
   display: inline-block;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--wallet-button-font-family);
 }
 
 .wallet-button {
@@ -19,12 +44,12 @@
 }
 
 .wallet-button-connect {
-  background-color: #3b82f6;
-  color: white;
+  background-color: var(--wallet-button-connect-bg);
+  color: var(--wallet-button-connect-text);
 }
 
 .wallet-button-connect:hover:not(:disabled) {
-  background-color: #2563eb;
+  background-color: var(--wallet-button-connect-bg-hover);
 }
 
 .wallet-button-connect:disabled {
@@ -37,15 +62,15 @@
 }
 
 .wallet-button-disconnect {
-  background-color: white;
-  color: #111827;
-  border: 1px solid #e5e7eb;
+  background-color: var(--wallet-button-disconnect-bg);
+  color: var(--wallet-button-disconnect-text);
+  border: 1px solid var(--wallet-button-disconnect-border);
   padding: 0.5rem 1rem;
 }
 
 .wallet-button-disconnect:hover:not(:disabled) {
-  background-color: #f9fafb;
-  border-color: #d1d5db;
+  background-color: var(--wallet-button-disconnect-bg-hover);
+  border-color: var(--wallet-button-disconnect-border-hover);
 }
 
 .wallet-button-disconnect:disabled {
@@ -70,13 +95,13 @@
   width: 1.5rem;
   height: 1.5rem;
   border-radius: 0.25rem;
-  background-color: #f3f4f6;
+  background-color: var(--wallet-button-icon-placeholder-bg);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--wallet-button-icon-placeholder-text);
 }
 
 .wallet-button-text {
@@ -85,13 +110,13 @@
 
 .wallet-button-address {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--wallet-button-text-secondary);
   font-family: monospace;
 }
 
 .wallet-button-disconnect-icon {
   font-size: 1.25rem;
-  color: #6b7280;
+  color: var(--wallet-button-text-secondary);
   line-height: 1;
   margin-left: 0.5rem;
 }
@@ -111,8 +136,8 @@
 }
 
 .wallet-button-disconnect .wallet-button-spinner .spinner {
-  border-color: #e5e7eb;
-  border-top-color: #3b82f6;
+  border-color: var(--wallet-border);
+  border-top-color: var(--wallet-button-spinner-color);
 }
 
 @keyframes wallet-button-spin {

@@ -1,3 +1,27 @@
+/* Shared color variables */
+:root {
+  /* Primary Colors */
+  --wallet-primary: #3b82f6;
+  --wallet-primary-hover: #2563eb;
+  
+  /* Text Colors */
+  --wallet-text-primary: #111827;
+  --wallet-text-secondary: #6b7280;
+  
+  /* Border Colors */
+  --wallet-border: #e5e7eb;
+  --wallet-border-hover: #d1d5db;
+  
+  /* Background Colors */
+  --wallet-bg: white;
+  --wallet-bg-gray: #f3f4f6;
+  --wallet-bg-hover: #f9fafb;
+  --wallet-bg-accent: #eff6ff;
+  
+  /* Typography */
+  --wallet-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
 /* Import all component styles */
 @import './wallet-button.css';
 @import './wallet-modal.css';

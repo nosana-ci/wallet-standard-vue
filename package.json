@@ -19,10 +19,8 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc && npm run copy:assets",
-    "copy:assets": "npm run copy:css && npm run copy:vue",
+    "build": "vite build && npm run copy:css",
     "copy:css": "mkdir -p dist/styles && cp src/styles/*.css dist/styles/",
-    "copy:vue": "mkdir -p dist/components && cp src/components/*.vue dist/components/",
     "dev": "tsc --watch",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -57,7 +55,9 @@
     "eslint-plugin-vue": "^10.5.1",
     "happy-dom": "^20.0.10",
     "prettier": "^3.6.2",
+    "rollup-plugin-typescript2": "^0.36.0",
     "typescript": "^5.9.3",
+    "vite": "^7.2.4",
     "vitest": "^4.0.10",
     "vue": "^3.4.0",
     "vue-eslint-parser": "^10.2.0"
